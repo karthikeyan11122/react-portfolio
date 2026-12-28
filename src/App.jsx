@@ -1,29 +1,32 @@
-import React from 'react'
-import { Navbar } from './components/Navbar'
-import { Hero } from './components/Hero'
-import { About } from './components/About'
-import { Technology } from './components/Technology'
-import { Experience } from './components/Experience'
-import { Projects } from './components/Projects'
-import { Contact } from './components/Contact'
+import { Navbar } from "./components/Navbar";
+import { Hero } from "./components/Hero";
+import { About } from "./components/About";
+import { Technology } from "./components/Technology";
+import { Experience } from "./components/Experience";
+import { Projects } from "./components/Projects";
+import { Education } from "./components/Education";
+import { Contact } from "./components/Contact";
+import { Footer } from "./components/Footer";
+import { ScrollProgress } from "./components/ScrollProgress";
 
 function App() {
   return (
-    <div className='overflow-x-hidden text-neutral-300 antialiased slection:bg-cyan-300 selection:text-cyan-900'>
-      <div className='fixed top-0 -z-10 h-full w-full'>
-      <div className="absolute top-0 z-[-2] h-screen w-screen bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
-      </div>
-      <div className='container mx-auto px-8' >
+    <div className="relative min-h-screen bg-ink-950 font-body text-neutral-200 antialiased">
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-mesh" />
+      <ScrollProgress />
       <Navbar />
-      <Hero />
-      <About/>
-      <Technology />
-      <Experience />
-      <Projects />
-      <Contact />
-      </div>
+      <main>
+        <Hero />
+        <About />
+        <Technology />
+        <Experience />
+        <Projects />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

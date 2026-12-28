@@ -1,42 +1,51 @@
-import { EXPERIENCES } from "../constants"
-import { motion } from "framer-motion"
+import { motion } from "framer-motion";
+import { EXPERIENCES } from "../constants";
+
 export const Experience = () => {
-    return (
-        <div className="border-b border-neutral-900 pb-4">
-            <motion.h2
-                whileInView={{ opacity: 1, y: 0 }}
-                initial={{ opacity: 0, y: -100 }}
-                transition={{ duration: 1.5 }}
-                className="my-20 text-center text-4xl">Experience</motion.h2>
-            <div>
-                {EXPERIENCES.map((experience, index) => (
-                    <div key={index} className="mb-8 flex flex-wrap lg:justify-center">
-                        <motion.div
-                            whileInView={{ opacity: 1, x: 0 }}
-                            initial={{ opacity: 0, x: -100 }}
-                            transition={{ duration: 1.5 }}
-                            className="w-full lg:w-=1/4">
-                            <p className="mb-2 text-sm text-neutral-500">{experience.year}</p>
-                        </motion.div>
-                        <motion.div
-                            whileInView={{ opacity: 1, x: 0 }}
-                            initial={{ opacity: 0, x: 100 }}
-                            transition={{ duration: 1.5 }}
-                            className="w-full max-w-xl lg:w-3/4">
-                            <h6 className="mb-2 font-semibold">{experience.role} -
-                                <span className="text-sm text-purple-100">{experience.company}</span>
-                            </h6>
-                            <p className="mb-4 text-neutral-400">{experience.description}</p>
-                            {experience.technologies.map((tech, index) => (
-                                <span key={index} className="mr-2 mt-4 rounded bg-neutral-900 px-2 py-1 text-sm font-medium
-                                text-purple-800">
-                                    {tech}
-                                </span>
-                            ))}
-                        </motion.div>
-                    </div>
-                ))}
-            </div>
+  return (
+    <section id="experience" className="relative py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className="mb-12 text-center"
+        >
+          <p className="text-sm font-medium uppercase tracking-[0.25em] text-accent">Career</p>
+          <h2 className="section-title mt-3 text-3xl font-bold text-white sm:text-4xl">Work Experience</h2>
+        </motion.div>
+
+        <div className="relative space-y-6 before:absolute before:left-4 before:top-2 before:h-[calc(100%-16px)] before:w-px before:bg-gradient-to-b before:from-accent before:to-transparent sm:before:left-1/2">
+          {EXPERIENCES.map((experience, index) => (
+            <motion.article
+              key={experience.company}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: index * 0.08 }}
+              className="relative grid gap-4 sm:grid-cols-2"
+            >
+              <div className="pl-10 sm:pl-0 sm:pr-10 sm:text-right">
+                <p className="text-sm font-medium text-accent">{experience.year}</p>
+                <h3 className="mt-1 font-display text-xl font-semibold text-white">{experience.role}</h3>
+                <p className="text-neutral-400">{experience.company}</p>
+              </div>
+              <div className="glass rounded-2xl p-5 shadow-card sm:ml-10">
+                <p className="text-sm leading-7 text-neutral-300">{experience.description}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {experience.technologies.map((tech) => (
+                    <span key={tech} className="rounded-full bg-white/5 px-3 py-1 text-xs text-gold">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <span className="absolute left-4 top-3 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-glow sm:left-1/2" />
+            </motion.article>
+          ))}
         </div>
-    )
-}
+      </div>
+    </section>
+  );
+};
